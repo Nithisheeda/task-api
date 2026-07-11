@@ -1,4 +1,5 @@
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
 import models
@@ -8,6 +9,14 @@ from database import Base, SessionLocal, engine, get_db
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Personal Task Manager API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.post("/tasks", response_model=schemas.TaskOut, status_code=201)
